@@ -48,3 +48,7 @@ The tools `india_propose_listing_edits` and `india_propose_stock_quantity` stage
 ## Contributions
 
 Add a synthetic regression test with any behavior change. Report the Python version, expected result and a minimal example with fabricated identifiers. Never attach a real seller report. Live marketplace operations are outside the offline test suite.
+
+## License
+
+Amazon Seller MCP and Target Review are distributed under the [MIT License](LICENSE).
