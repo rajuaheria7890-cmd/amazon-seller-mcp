@@ -28,3 +28,7 @@ blue tote,Exact,3,5,0,Paused
 ```
 
 The app works offline, with no login or external scripts. Download the HTML file and open it in your browser. GitHub's source viewer only shows the code.
+
+## License
+
+Target Review is distributed under the [MIT License](../../LICENSE). The standalone HTML file includes the license notice.
