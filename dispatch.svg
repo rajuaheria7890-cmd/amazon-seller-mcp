@@ -1,0 +1,96 @@
+<svg class="rich-terminal" viewBox="0 0 1019 294.0" xmlns="http://www.w3.org/2000/svg">
+    <!-- Generated with Rich https://www.textualize.io -->
+    <style>
+
+    @font-face {
+        font-family: "Fira Code";
+        src: local("FiraCode-Regular"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff2/FiraCode-Regular.woff2") format("woff2"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff/FiraCode-Regular.woff") format("woff");
+        font-style: normal;
+        font-weight: 400;
+    }
+    @font-face {
+        font-family: "Fira Code";
+        src: local("FiraCode-Bold"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff2/FiraCode-Bold.woff2") format("woff2"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff/FiraCode-Bold.woff") format("woff");
+        font-style: bold;
+        font-weight: 700;
+    }
+
+    .dispatch-matrix {
+        font-family: Fira Code, monospace;
+        font-size: 20px;
+        line-height: 24.4px;
+        font-variant-east-asian: full-width;
+    }
+
+    .dispatch-title {
+        font-size: 18px;
+        font-weight: bold;
+        font-family: arial;
+    }
+
+    .dispatch-r1 { fill: #68a0b3;font-weight: bold }
+.dispatch-r2 { fill: #c5c8c6 }
+.dispatch-r3 { fill: #98a84b;font-weight: bold }
+    </style>
+
+    <defs>
+    <clipPath id="dispatch-clip-terminal">
+      <rect x="0" y="0" width="999.4" height="243.0" />
+    </clipPath>
+    <clipPath id="dispatch-line-0">
+    <rect x="0" y="1.5" width="1000.4" height="24.65"/>
+            </clipPath>
+<clipPath id="dispatch-line-1">
+    <rect x="0" y="25.9" width="1000.4" height="24.65"/>
+            </clipPath>
+<clipPath id="dispatch-line-2">
+    <rect x="0" y="50.3" width="1000.4" height="24.65"/>
+            </clipPath>
+<clipPath id="dispatch-line-3">
+    <rect x="0" y="74.7" width="1000.4" height="24.65"/>
+            </clipPath>
+<clipPath id="dispatch-line-4">
+    <rect x="0" y="99.1" width="1000.4" height="24.65"/>
+            </clipPath>
+<clipPath id="dispatch-line-5">
+    <rect x="0" y="123.5" width="1000.4" height="24.65"/>
+            </clipPath>
+<clipPath id="dispatch-line-6">
+    <rect x="0" y="147.9" width="1000.4" height="24.65"/>
+            </clipPath>
+<clipPath id="dispatch-line-7">
+    <rect x="0" y="172.3" width="1000.4" height="24.65"/>
+            </clipPath>
+<clipPath id="dispatch-line-8">
+    <rect x="0" y="196.7" width="1000.4" height="24.65"/>
+            </clipPath>
+    </defs>
+
+    <rect fill="#292929" stroke="rgba(255,255,255,0.35)" stroke-width="1" x="1" y="1" width="1017" height="292" rx="8"/><text class="dispatch-title" fill="#c5c8c6" text-anchor="middle" x="508" y="27">Amazon&#160;Seller&#160;MCP&#160;&#160;&#160;/&#160;&#160;&#160;Synthetic&#160;demo</text>
+            <g transform="translate(26,22)">
+            <circle cx="0" cy="0" r="7" fill="#ff5f57"/>
+            <circle cx="22" cy="0" r="7" fill="#febc2e"/>
+            <circle cx="44" cy="0" r="7" fill="#28c840"/>
+            </g>
+        
+    <g transform="translate(9, 41)" clip-path="url(#dispatch-clip-terminal)">
+    
+    <g class="dispatch-matrix">
+    <text class="dispatch-r1" x="0" y="20" textLength="1000.4" clip-path="url(#dispatch-line-0)">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Dispatch&#160;review&#160;&#160;&#160;/&#160;&#160;&#160;02&#160;Jan&#160;2025,&#160;10&#160;AM&#160;IST&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text><text class="dispatch-r2" x="1000.4" y="20" textLength="12.2" clip-path="url(#dispatch-line-0)">
+</text><text class="dispatch-r2" x="0" y="44.4" textLength="1000.4" clip-path="url(#dispatch-line-1)">┏━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━┓</text><text class="dispatch-r2" x="1000.4" y="44.4" textLength="12.2" clip-path="url(#dispatch-line-1)">
+</text><text class="dispatch-r2" x="0" y="68.8" textLength="12.2" clip-path="url(#dispatch-line-2)">┃</text><text class="dispatch-r3" x="24.4" y="68.8" textLength="134.2" clip-path="url(#dispatch-line-2)">Order&#160;&#160;&#160;&#160;&#160;&#160;</text><text class="dispatch-r2" x="170.8" y="68.8" textLength="12.2" clip-path="url(#dispatch-line-2)">┃</text><text class="dispatch-r3" x="195.2" y="68.8" textLength="97.6" clip-path="url(#dispatch-line-2)">SKU&#160;&#160;&#160;&#160;&#160;</text><text class="dispatch-r2" x="305" y="68.8" textLength="12.2" clip-path="url(#dispatch-line-2)">┃</text><text class="dispatch-r3" x="329.4" y="68.8" textLength="329.4" clip-path="url(#dispatch-line-2)">Ship&#160;by&#160;(IST)&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text><text class="dispatch-r2" x="671" y="68.8" textLength="12.2" clip-path="url(#dispatch-line-2)">┃</text><text class="dispatch-r3" x="695.4" y="68.8" textLength="280.6" clip-path="url(#dispatch-line-2)">Review&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text><text class="dispatch-r2" x="988.2" y="68.8" textLength="12.2" clip-path="url(#dispatch-line-2)">┃</text><text class="dispatch-r2" x="1000.4" y="68.8" textLength="12.2" clip-path="url(#dispatch-line-2)">
+</text><text class="dispatch-r2" x="0" y="93.2" textLength="1000.4" clip-path="url(#dispatch-line-3)">┡━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━┩</text><text class="dispatch-r2" x="1000.4" y="93.2" textLength="12.2" clip-path="url(#dispatch-line-3)">
+</text><text class="dispatch-r2" x="0" y="117.6" textLength="12.2" clip-path="url(#dispatch-line-4)">│</text><text class="dispatch-r2" x="24.4" y="117.6" textLength="134.2" clip-path="url(#dispatch-line-4)">DEMO-1&#160;&#160;&#160;&#160;&#160;</text><text class="dispatch-r2" x="170.8" y="117.6" textLength="12.2" clip-path="url(#dispatch-line-4)">│</text><text class="dispatch-r2" x="195.2" y="117.6" textLength="97.6" clip-path="url(#dispatch-line-4)">TOTE&#160;&#160;&#160;&#160;</text><text class="dispatch-r2" x="305" y="117.6" textLength="12.2" clip-path="url(#dispatch-line-4)">│</text><text class="dispatch-r2" x="329.4" y="117.6" textLength="329.4" clip-path="url(#dispatch-line-4)">Unknown&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text><text class="dispatch-r2" x="671" y="117.6" textLength="12.2" clip-path="url(#dispatch-line-4)">│</text><text class="dispatch-r2" x="695.4" y="117.6" textLength="280.6" clip-path="url(#dispatch-line-4)">CHECK&#160;DEADLINE&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text><text class="dispatch-r2" x="988.2" y="117.6" textLength="12.2" clip-path="url(#dispatch-line-4)">│</text><text class="dispatch-r2" x="1000.4" y="117.6" textLength="12.2" clip-path="url(#dispatch-line-4)">
+</text><text class="dispatch-r2" x="0" y="142" textLength="1000.4" clip-path="url(#dispatch-line-5)">├─────────────┼──────────┼─────────────────────────────┼─────────────────────────┤</text><text class="dispatch-r2" x="1000.4" y="142" textLength="12.2" clip-path="url(#dispatch-line-5)">
+</text><text class="dispatch-r2" x="0" y="166.4" textLength="12.2" clip-path="url(#dispatch-line-6)">│</text><text class="dispatch-r2" x="24.4" y="166.4" textLength="134.2" clip-path="url(#dispatch-line-6)">DEMO-2&#160;&#160;&#160;&#160;&#160;</text><text class="dispatch-r2" x="170.8" y="166.4" textLength="12.2" clip-path="url(#dispatch-line-6)">│</text><text class="dispatch-r2" x="195.2" y="166.4" textLength="97.6" clip-path="url(#dispatch-line-6)">BAG&#160;&#160;&#160;&#160;&#160;</text><text class="dispatch-r2" x="305" y="166.4" textLength="12.2" clip-path="url(#dispatch-line-6)">│</text><text class="dispatch-r2" x="329.4" y="166.4" textLength="329.4" clip-path="url(#dispatch-line-6)">2025-01-02&#160;16:00&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text><text class="dispatch-r2" x="671" y="166.4" textLength="12.2" clip-path="url(#dispatch-line-6)">│</text><text class="dispatch-r2" x="695.4" y="166.4" textLength="280.6" clip-path="url(#dispatch-line-6)">DUE&#160;SOON&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text><text class="dispatch-r2" x="988.2" y="166.4" textLength="12.2" clip-path="url(#dispatch-line-6)">│</text><text class="dispatch-r2" x="1000.4" y="166.4" textLength="12.2" clip-path="url(#dispatch-line-6)">
+</text><text class="dispatch-r2" x="0" y="190.8" textLength="1000.4" clip-path="url(#dispatch-line-7)">├─────────────┼──────────┼─────────────────────────────┼─────────────────────────┤</text><text class="dispatch-r2" x="1000.4" y="190.8" textLength="12.2" clip-path="url(#dispatch-line-7)">
+</text><text class="dispatch-r2" x="0" y="215.2" textLength="12.2" clip-path="url(#dispatch-line-8)">│</text><text class="dispatch-r2" x="24.4" y="215.2" textLength="134.2" clip-path="url(#dispatch-line-8)">DEMO-3&#160;&#160;&#160;&#160;&#160;</text><text class="dispatch-r2" x="170.8" y="215.2" textLength="12.2" clip-path="url(#dispatch-line-8)">│</text><text class="dispatch-r2" x="195.2" y="215.2" textLength="97.6" clip-path="url(#dispatch-line-8)">CASE&#160;&#160;&#160;&#160;</text><text class="dispatch-r2" x="305" y="215.2" textLength="12.2" clip-path="url(#dispatch-line-8)">│</text><text class="dispatch-r2" x="329.4" y="215.2" textLength="329.4" clip-path="url(#dispatch-line-8)">2025-01-04&#160;17:00&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text><text class="dispatch-r2" x="671" y="215.2" textLength="12.2" clip-path="url(#dispatch-line-8)">│</text><text class="dispatch-r2" x="695.4" y="215.2" textLength="280.6" clip-path="url(#dispatch-line-8)">LATER&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text><text class="dispatch-r2" x="988.2" y="215.2" textLength="12.2" clip-path="url(#dispatch-line-8)">│</text><text class="dispatch-r2" x="1000.4" y="215.2" textLength="12.2" clip-path="url(#dispatch-line-8)">
+</text><text class="dispatch-r2" x="0" y="239.6" textLength="1000.4" clip-path="url(#dispatch-line-9)">└─────────────┴──────────┴─────────────────────────────┴─────────────────────────┘</text><text class="dispatch-r2" x="1000.4" y="239.6" textLength="12.2" clip-path="url(#dispatch-line-9)">
+</text>
+    </g>
+    </g>
+</svg>
