@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Target Review · Sponsored Products</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:#163b36;font:16px/1.5 system-ui}main{margin:auto;max-width:1060px;padding:4vw}header,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{border-bottom:1px solid #c8d5cf;padding-bottom:16px}small,header{font-size:12px;letter-spacing:1px;font-weight:700}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-1.5px;line-height:1.1;margin:32px 0 8px}p{margin:8px 0 22px;color:#48625d}section,.table{border-radius:16px;background:white;padding:20px;margin:16px 0}button,input{font:inherit;border:1px solid #bccdc7;padding:9px;border-radius:8px;max-width:100%}button{background:#125d50;color:white;cursor:pointer}input[type=number]{width:90px}.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.cards div{background:#153f37;color:#cff5df;padding:18px;border-radius:12px}.cards b{display:block;color:white;font-size:24px}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:12px 9px;border-bottom:1px solid #dde6e0;white-space:nowrap}td:first-child,th:first-child{text-align:left}tr.flag td:last-child{color:#993506;font-weight:bold}#msg{font-weight:600;overflow-wrap:anywhere}summary{cursor:pointer}
+</style>
+<main><header>TARGET REVIEW &nbsp; / &nbsp; 0.1 <span>● OFFLINE &nbsp; · &nbsp; INR</span></header>
+<h1>Keyword spend check</h1><p>Ek campaign ki targeting CSV chuno. Data isi browser mein rahega.</p>
+<section><div class="row"><input type=file id="file" accept=".csv" aria-label="Targeting CSV"><label>Review limit ₹ <input type=number min="0.01" step=".01" id="limit" value="25"></label><button id="demo">Load demo</button></div></section>
+<p id="msg" role="status"></p><div class="cards" id="cards"></div>
+<div class="table"><div class="row"><strong>Targets by spend</strong><label><input type="checkbox" id="only"> Review only</label></div>
+<table><thead><tr><th>Keyword</th><th>Match</th><th>State</th><th>Clicks</th><th>Spend</th><th>Orders</th><th>CPA</th><th>Check</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>Review ka matlab hai zero purchases par spend limit tak pahunch gaya, ya CPA limit se upar hai. Attribution delay aur actual margin check karo. Koi bid ya ad change nahi hota.</p>
+<details><summary>CSV format &amp; limits</summary>Use one UTF-8, comma-separated INR targeting export per campaign and date range. Required headers are Keyword, Target match type, Total cost (INR), Purchases. Optional State and Clicks. Repeated keyword and match combinations are flagged and included in totals. Missing rows cannot be detected. CPA = spend divided by attributed purchases.</details></main>
+<script>
+const $=id=>document.getElementById(id);
+function parse(text){
+ const table=[];let row=[],field='',quoted=false;
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(c==='"'){
+   if(quoted&&text[i+1]==='"'){field+='"';i++}else quoted=!quoted;
+  }else if(!quoted&&(c===','||c==='\n')){
+   row.push(field.trim());field='';
+   if(c==='\n'){if(row.some(Boolean)) table.push(row);row=[]}
+  }else field+=c;
+ }
+ if(quoted)throw Error('Unclosed quote');
+ row.push(field.trim());if(row.some(Boolean))table.push(row);
+ const h=table.shift()||[];
+ if(!table.length)throw Error('No data rows');
+ const cols=['Keyword','Target match type','Clicks','Total cost (INR)','Purchases'];
+ for(const col of cols)if(col!=='Clicks'&&h.filter(x=>x===col).length!==1)throw Error('Check header '+col);
+ const seen=new Set();
+ return table.map((r,i)=>{
+  let [k,m,c,s,n]=cols.map(x=>r[h.indexOf(x)]);
+  if(r.length!==h.length||!k||!m||![c||'0',n].every(x=>/^\d+$/.test(x))||! /^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/.test(s))throw Error('Check missing or invalid values in row '+(i+2));
+  const key=JSON.stringify([k.toLowerCase(),m.toLowerCase()]),repeat=seen.has(key);seen.add(key);
+  return {k,m,c:c?+c:'—',s:Math.round(Number(s.replaceAll(',',''))*100),n:+n,state:r[h.indexOf('State')]||'—',repeat}
+ })
+}
+let data=[],label='',seq=0;
+const money=x=>'₹'+(x/100).toFixed(2);
+function add(parent,tag,value){const node=document.createElement(tag);node.textContent=value;parent.append(node);return node}
+function draw(){
+ $('rows').replaceChildren();$('cards').replaceChildren();
+ const lim=Math.round(100*Number($('limit').value));
+ if(!$('limit').validity.valid||lim<1){$('msg').textContent='Enter a positive limit';return}
+ if(!data.length)return;
+ let cost=0,orders=0,count=0;
+ for(const x of data.slice().sort((a,b)=>b.s-a.s)){
+  cost+=x.s;orders+=x.n;
+  const review=x.n?x.s>lim*x.n:x.s>=lim;
+  if(review)count++;else if($('only').checked)continue;
+  const tr=add($('rows'),'tr','');if(review)tr.className='flag';
+  for(const v of [x.k,x.m,x.state,x.c,money(x.s),x.n,x.n?money(x.s/x.n):'—',review?'Review':'—'])add(tr,'td',v)
+ }
+ $('msg').textContent=label+' · '+data.length+' rows'+(data.some(x=>x.repeat)?' · Repeated targets included. Check totals.':'');
+ for(const [name,v] of [['Spend',money(cost)],['Purchases',orders],['CPA',orders?money(cost/orders):'—'],['Review',count]])add(add($('cards'),'div',name),'b',v);
+}
+function load(text,name){data=[];label=name;try{data=parse(text);draw()}catch(e){draw();$('msg').textContent=e.message}}
+$('file').onchange=async e=>{const f=e.target.files[0],id=++seq;if(!f)return;try{const t=await f.text();if(id===seq)load(t,f.name)}catch{if(id===seq)load('','')}};
+$('limit').oninput=$('only').onchange=draw;
+$('demo').onclick=()=>{seq++;$('file').value='';load('Keyword,Target match type,Clicks,Total cost (INR),Purchases,State\ncanvas tote,Exact,18,32,0,Enabled\ncotton tote,Phrase,30,46,2,Enabled\nblue tote,Exact,3,5,0,Paused','DEMO • fictional data')};
+$('demo').click();
+</script></html>
