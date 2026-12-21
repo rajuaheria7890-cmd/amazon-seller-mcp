@@ -1,0 +1,6 @@
+period,asin,sessions,units,sales_inr
+previous,DEMO000001,100,5,1250
+current,DEMO000001,150,6,1500
+previous,DEMO000002,50,0,0
+current,DEMO000002,0,0,0
+current,DEMO000003,18,,
