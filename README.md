@@ -2,6 +2,14 @@
 
 A single-owner FastMCP server for Amazon.in sellers. Inspect yesterday’s orders, check a SKU and prepare a listing correction with a separate human approval step. This is an independent project.
 
+## Preview the seller checks
+
+![Dispatch demo with missing and upcoming ship deadlines](dispatch.svg)
+
+![Stock demo with listed and physical counts](stock.svg)
+
+These are terminal captures from synthetic examples. Run `python demo.py` after installation or regenerate the captures with `python demo.py --svg`.
+
 ## Review ad spend offline
 
 [Target Review](tools/target-review/) is a standalone browser tool for INR Sponsored Products reports. [Download the HTML file](https://github.com/rajuaheria7890-cmd/amazon-seller-mcp/raw/refs/heads/main/tools/target-review/TargetReview.html) and open it locally to try the sample or inspect your CSV. No server setup or seller credentials are required.
@@ -15,9 +23,24 @@ python -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m unittest discover -v
+python smoke.py --offline
+python demo.py
 ```
 
 The tests use synthetic inputs. They run without a seller account, credentials or network calls after installation.
+
+## Protect credentials
+
+Run `python secret_check.py` after staging files and before committing. In a fresh clone on Linux or macOS you can install a local guard with the commands below. If you already have a pre-commit hook, add the check to that hook instead.
+
+```sh
+hook=$(git rev-parse --git-path hooks/pre-commit)
+test ! -e "$hook" && printf '%s\n' '#!/bin/sh' 'exec python secret_check.py' > "$hook" && chmod +x "$hook"
+```
+
+The check scans indexed file names and content for common token formats and sensitive exports. It can miss secrets. Review staged changes yourself. CI runs after upload. If a real key was committed, revoke it with the provider and replace it on the private host.
+
+[GitHub Actions](https://github.com/rajuaheria7890-cmd/amazon-seller-mcp/actions/workflows/mcp.yml) runs the scanner, tests, demos and offline smoke check on Python 3.11 and 3.12. The workflow has read-only repository access.
 
 ## Configure a private deployment
 
@@ -33,6 +56,10 @@ Set these variables through the host’s secret manager. Keep credentials, real 
 | PORT | Optional HTTP port, defaults to 8000 |
 
 Run `python server.py` behind HTTPS. The process binds to all interfaces. Restrict ingress to your intended deployment. Configure your MCP client with the /mcp endpoint and the matching Auth0 application. Use one worker because pending proposals are held in memory.
+
+### Verify a configured host
+
+Run `python smoke.py --live` inside your private hosting environment. It checks the in-process registry, exchanges the configured Amazon refresh token and reads marketplace participation. It prints no account records. This one check leaves remote Auth0 login, Orders and Listings permissions to be verified separately. Never pass secrets as command-line arguments.
 
 ## First session
 
