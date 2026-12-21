@@ -2,6 +2,12 @@
 
 A single-owner FastMCP server for Amazon.in sellers. Inspect yesterday’s orders, check a SKU and prepare a listing correction with a separate human approval step. This is an independent project.
 
+## SellerKit India · Free browser tools
+
+[Open SellerKit India](https://sellerkit-india.honeygoldfish4.chatgpt.site/) · [Source, examples and tests](tools/sellerkit-india/)
+
+Calculate profit after returns, set a target cost per purchase and review advertising CSVs in your browser. Try the sample data without an Amazon login or API credentials.
+
 ## Start here
 
 | I want to… | First step |
@@ -121,4 +127,4 @@ Add a synthetic regression test with any behavior change. Report the Python vers
 
 ## License
 
-Amazon Seller MCP and Target Review are distributed under the [MIT License](LICENSE).
+Amazon Seller MCP, SellerKit India and Target Review are distributed under the [MIT License](LICENSE).
