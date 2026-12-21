@@ -2,6 +2,10 @@
 
 A single-owner FastMCP server for Amazon.in sellers. Inspect yesterday’s orders, check a SKU and prepare a listing correction with a separate human approval step. This is an independent project.
 
+## Review ad spend offline
+
+[Target Review](tools/target-review/) is a standalone browser tool for INR Sponsored Products reports. [Download the HTML file](https://github.com/rajuaheria7890-cmd/amazon-seller-mcp/raw/refs/heads/main/tools/target-review/TargetReview.html) and open it locally to try the sample or inspect your CSV. No server setup or seller credentials are required.
+
 ## Try the offline checks first
 
 Use Python 3.11 or 3.12 with the Asia/Kolkata time zone available.
