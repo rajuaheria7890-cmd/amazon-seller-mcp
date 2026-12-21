@@ -15,6 +15,16 @@ A single-owner FastMCP server for Amazon.in sellers. Inspect yesterday’s order
 
 Each seller hosts a separate copy. The button opens setup in your Render workspace. You supply your own credentials and approve deployment. Live listing approvals are disabled by default.
 
+## Amazon India Market & Listing Research
+
+[Open the AI skill](skills/amazon-india-listing-research/SKILL.md) · [Try the offline comparison](skills/amazon-india-listing-research/references/guide.md)
+
+Use this read-only workflow to compare Amazon.in products, identify keyword gaps and review traffic by child ASIN. Download the [repository ZIP](https://github.com/rajuaheria7890-cmd/amazon-seller-mcp/archive/refs/heads/main.zip) and copy the entire `skills/amazon-india-listing-research` folder into a compatible agent's skills directory. Alternatively, give your AI the instructions and sample files directly. Public browsing requires a client with web access. The sample needs no seller account.
+
+> Compare five similar insulated lunch bags on Amazon.in. Separate sponsored placements, flag unsupported claims and suggest one listing experiment. Cite the products you actually checked.
+
+> Review the two periods in my child ASIN report. Which product needs more traffic and which needs a clearer offer? Mark missing metrics and make no live changes.
+
 ## Preview the seller checks
 
 ![Dispatch demo with missing and upcoming ship deadlines](dispatch.svg)
