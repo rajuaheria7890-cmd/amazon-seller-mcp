@@ -14,7 +14,7 @@ Use Python 3.11 or 3.12 with the Asia/Kolkata time zone available.
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m unittest -v test_listing_inputs
+python -m unittest discover -v
 ```
 
 The tests use synthetic inputs. They run without a seller account, credentials or network calls after installation.
@@ -40,6 +40,26 @@ Run `python server.py` behind HTTPS. The process binds to all interfaces. Restri
 2. Call `india_daily_sales` with a completed India calendar date in YYYY-MM-DD format. This returns order metrics. It does not reconcile payouts.
 3. Inspect listings with `india_search_listings` and `india_get_listing`. Use `india_fba_inventory` for FBA quantities.
 4. Check a draft with `india_listing_requirements` and `india_validate_new_listing`. Validation sends data to Amazon without publishing the draft.
+
+## Daily operations review
+
+Run these checks on demand. They do not schedule alerts or modify orders, stock or refunds.
+
+| Read-only Amazon check | Example | Interpretation |
+| --- | --- | --- |
+| `india_dispatch_watch` | `{"lead_hours":24,"lookback_days":30}` | Open merchant orders created in the window, including replacements. Check missing deadlines first. The deadline is the ship-by time in IST. Confirm pickup cutoffs separately. Quantities are originally ordered units. |
+| `india_order_day` | `{"day":"2025-01-02"}` | Current status of orders created that IST day. Gross units include cancellations. Cancellation dates can differ from order dates. Use `india_daily_sales` for sales. |
+| `india_stock_watch` | `{"minimum":2,"physical":{"DEMO":0}}` | Compare DEFAULT quantities with counted sellable units. Omitted counts remain unverified. Requires AMAZON_SELLER_ID. |
+
+Orders require [Orders API access](https://developer-docs.amazon.com/sp-api/docs/orders-api-v2026-01-01-reference) and stock requires Listings Items access. Each check reads up to five pages. If `complete` is false, totals and SKU coverage are partial. Verify in Seller Central before acting.
+
+### Calculations using supplied data only
+
+- `india_health_review` accepts `{"metrics":{"example":[1,25,4]}}`. Supply affected orders, denominator and strict upper percentage threshold for the same reporting period. Use the targets shown in your account. A zero denominator returns an unknown rate.
+- `india_return_review` accepts `{"requests":[{"order_id":"DEMO","status":"pending_refund","tracking":"Delivered","rma":"R1"}]}`. Normalize pending refund statuses to this format first. Other rows are counted separately. Verify physical receipt before any refund decision.
+- `india_settlement_contribution` accepts `{"net_payout":"170","product_cost":"100","packing":"5","ads":"20","returns":"0","taxes":"0","other":"0"}`. Match amounts to the same orders in INR. Exclude costs already deducted from payout. For a meaningful before-ads figure, start with payout before ad deductions and enter all matched ad spend separately.
+
+Keep customer details, credentials and actual exports out of public issues and commits.
 
 ## Operations that can affect live inventory
 
