@@ -28,3 +28,17 @@ jobs:
       - run: python -m unittest discover -v
       - run: python demo.py
       - run: python smoke.py --offline
+
+  sellerkit:
+    name: SellerKit browser tools
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check tools/sellerkit-india/app.js
+      - run: node --test tools/sellerkit-india/sellerkit.test.cjs
