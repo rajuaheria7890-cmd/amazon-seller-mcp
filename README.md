@@ -2,6 +2,19 @@
 
 A single-owner FastMCP server for Amazon.in sellers. Inspect yesterday’s orders, check a SKU and prepare a listing correction with a separate human approval step. This is an independent project.
 
+## Start here
+
+| I want to… | First step |
+| --- | --- |
+| See an example without credentials | [Run the offline demo](SETUP.md#1-try-the-demo) |
+| Check my Amazon.in connection | [Set up my own credentials](SETUP.md#2-check-your-own-amazon-account) |
+| Connect an MCP client | [Prepare Auth0 and deploy](SETUP.md#3-host-your-own-server) |
+| Fix a login or permission error | [Look up the status code](SETUP.md#troubleshooting) |
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/rajuaheria7890-cmd/amazon-seller-mcp)
+
+Each seller hosts a separate copy. The button opens setup in your Render workspace. You supply your own credentials and approve deployment. Live listing approvals are disabled by default.
+
 ## Preview the seller checks
 
 ![Dispatch demo with missing and upcoming ship deadlines](dispatch.svg)
@@ -55,7 +68,7 @@ Set these variables through the host’s secret manager. Keep credentials, real 
 | LISTING_APPROVAL_KEY | Separate random 32–256 character ASCII secret for approvals. Leave unset to prevent approval of edits. |
 | PORT | Optional HTTP port, defaults to 8000 |
 
-Run `python server.py` behind HTTPS. The process binds to all interfaces. Restrict ingress to your intended deployment. Configure your MCP client with the /mcp endpoint and the matching Auth0 application. Use one worker because pending proposals are held in memory.
+Use `python quickstart.py --serve` for an automatic marketplace check on each startup. The original `python server.py` entry point skips that check and expects all settings in the host environment. Run behind HTTPS. The process binds to all interfaces. Restrict ingress to your intended deployment. Configure your MCP client with the /mcp endpoint and the matching Auth0 application. Use one worker because pending proposals are held in memory.
 
 ### Verify a configured host
 
