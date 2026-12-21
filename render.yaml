@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: seller-india-mcp
+    runtime: python
+    plan: free
+    autoDeployTrigger: "off"
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: python quickstart.py --serve
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.12"
+      - key: AUTH0_ISSUER
+        sync: false
+      - key: AUTH0_AUDIENCE
+        sync: false
+      - key: AUTH0_USER_ID
+        sync: false
+      - key: LWA_CLIENT_ID
+        sync: false
+      - key: LWA_CLIENT_SECRET
+        sync: false
+      - key: REFRESH_TOKEN
+        sync: false
+      - key: AMAZON_SELLER_ID
+        sync: false
