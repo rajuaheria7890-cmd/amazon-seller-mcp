@@ -9,6 +9,7 @@ from fastmcp.server.auth.providers.jwt import JWTVerifier
 from pydantic import AnyHttpUrl
 
 from listings import register_listing_tools
+from operations import register_operations
 
 INDIA = "A21TJRUUN4KGV"
 IST = ZoneInfo("Asia/Kolkata")
@@ -77,6 +78,7 @@ async def india_daily_sales(day: date) -> list:
 
 
 register_listing_tools(mcp, amazon, INDIA)
+register_operations(mcp, amazon, INDIA)
 
 
 if __name__ == "__main__":
