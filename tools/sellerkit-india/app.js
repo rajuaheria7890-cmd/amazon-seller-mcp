@@ -1,7 +1,7 @@
 
 const $=id=>document.getElementById(id),repo='https://github.com/rajuaheria7890-cmd/amazon-seller-mcp'
-const tools={profit:'Profit Calculator',ads:'Ads Analyser',returns:'Return Loss',research:'Listing Research',mcp:'Seller MCP'}
-const paths={profit:'M6 2h12q2 0 2 2v16q0 2-2 2H6q-2 0-2-2V4q0-2 2-2M8 7h8M8 12h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1m4 0h.1',ads:'M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5M12 12l6-6V3l3-2v3h2l-2 2h-3',returns:'M4 10a9 9 0 1 1 1 7M3 4v7h7M12 7v5l3 2',research:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6M7 10h6m-3-3v6',mcp:'M7 3v5m6-5v5M4 8h12v3a6 6 0 0 1-12 0zM10 17v1a4 4 0 0 0 8 0v-2h3',reset:'M3 4v7h7M4 10a9 9 0 1 1 1 7',download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',shield:'M12 2l8 3v6q0 7-8 11Q4 18 4 11V5zM8 11l3 3 5-5',github:'M9 22v-4c-4 1-4-2-6-2m12 6v-4q0-2-1-2c7-1 8-7 5-10l-.2-4-4 2a10 10 0 0 0-6 0L5 2v4c-3 3-2 9 5 10q-1 0-1 2'}
+const tools={profit:'Profit Calculator',ads:'Ads Analyser',returns:'Return Loss',settlement:'Settlement',stock:'Stock Planner',quality:'Listing Checker',research:'Listing Research',mcp:'Seller MCP'}
+const paths={settlement:'M3 6h18v14H3zM3 6l14-4v4M21 11h-7v5h7',stock:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10',quality:'M5 3h14v18H5zM8 9l2 2 5-5M8 16h8',profit:'M6 2h12q2 0 2 2v16q0 2-2 2H6q-2 0-2-2V4q0-2 2-2M8 7h8M8 12h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1m4 0h.1',ads:'M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5M12 12l6-6V3l3-2v3h2l-2 2h-3',returns:'M4 10a9 9 0 1 1 1 7M3 4v7h7M12 7v5l3 2',research:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6M7 10h6m-3-3v6',mcp:'M7 3v5m6-5v5M4 8h12v3a6 6 0 0 1-12 0zM10 17v1a4 4 0 0 0 8 0v-2h3',reset:'M3 4v7h7M4 10a9 9 0 1 1 1 7',download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',shield:'M12 2l8 3v6q0 7-8 11Q4 18 4 11V5zM8 11l3 3 5-5',github:'M9 22v-4c-4 1-4-2-6-2m12 6v-4q0-2-1-2c7-1 8-7 5-10l-.2-4-4 2a10 10 0 0 0-6 0L5 2v4c-3 3-2 9 5 10q-1 0-1 2'}
 const icon=k=>`<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]}"/></svg></i>`
 const money=n=>n.toLocaleString('en-IN',{style:'currency',currency:'INR'}),pct=n=>(100*n).toFixed(1)+'%',row=(k,v,c)=>`<div class="row"><span>${c?'<i class="dot" style="background:'+c+'"></i>':''}${k}</span><b>${v}</b></div>`
 function download(name,rows){
@@ -111,20 +111,109 @@ function guide(){$('view').innerHTML='<section class="card"><h2>How to use Selle
 ['Break-even advertising','Maximum ad spend equals price less all other costs. Divide it by selling price for break-even ACoS. A negative pre-ad margin leaves no ad budget.'],
 ['Keyword review','Import a UTF-8 INR targeting CSV with Keyword, Clicks, Spend and Purchases. Match type and State are optional. Each row is reviewed separately. CPA equals spend divided by purchases. ACoS divides spend by attributed sales. ROAS divides attributed sales by spend. A dash means a missing column or a zero denominator. Use the same attribution window for sales and orders.'],
 ['Return loss','Separate delivered orders returned by customers from undelivered RTO parcels. Multiply each count by its average unrecovered charges, add inventory written off at cost, then deduct reimbursements once. Divide net loss by all orders in the same period to estimate the per-order return allowance.'],
+['Settlement reconciliation','Opening balance plus sales and other credits minus refunds, fees, other deductions and closing reserves gives the expected payout. Avoid counting charges twice. Leave the bank credit blank until verified.'],
+['Inventory planning','Subtract reserved units from physical stock. The reorder point covers supplier lead time plus safety days. Target stock adds one review interval. Subtract free units and confirmed incoming stock from that target.'],
+['Listing checks','Compare your copy with optional phrases and check repeated lines and selected claims. Text matching cannot certify compliance.'],
 ['Privacy and storage','Inputs and imported files stay in this tab and reset on reload. Download a CSV to keep your calculations. Research prompts are only shared if you paste them elsewhere. No seller account is connected.']].map(([a,b],i)=>`<details ${i?'':'open'}><summary>${a}</summary><p>${b}</p></details>`).join('')+'</section>'}
 function discover(k){
-const resources={ads:['/tree/main/tools/target-review','Offline keyword review','Review targets locally with the downloadable HTML tool.'],research:['/tree/main/skills/amazon-india-listing-research','Amazon India listing skill','Explore the research instructions and adapt them to your catalogue.'],mcp:['/blob/main/SETUP.md','Seller MCP setup','Try sample orders before connecting your own account.'],profit:['','Amazon Seller MCP','Explore order reports and SKU checks for your own Amazon.in account.'],returns:['','Amazon Seller MCP','Explore the order tools and try a local demo with sample data.']}
+const local=['/tree/main/tools/sellerkit-india','SellerKit India','Download the browser tools and inspect the calculations.']
+const resources={settlement:local,stock:local,quality:local,ads:['/tree/main/tools/target-review','Offline keyword review','Review targets locally with the downloadable HTML tool.'],research:['/tree/main/skills/amazon-india-listing-research','Amazon India listing skill','Explore the research instructions and adapt them to your catalogue.'],mcp:['/blob/main/SETUP.md','Seller MCP setup','Try sample orders before connecting your own account.'],profit:['','Amazon Seller MCP','Explore order reports and SKU checks for your own Amazon.in account.'],returns:['','Amazon Seller MCP','Explore the order tools and try a local demo with sample data.']}
 const [path,title,detail]=resources[k]||resources.profit
 $('resources').innerHTML=`<div><small>OPEN SOURCE ON GITHUB</small><h3><a href="${repo+path}" target="_blank" rel="noopener">${title} ↗</a></h3><p>${detail}</p></div><div class="follow"><a class="secondary" href="${repo}" target="_blank" rel="noopener">${icon('github')} View repository ↗</a><small>Found it useful? A GitHub star helps others discover it.</small></div>`
 $('share').onclick=async()=>{const url=location.origin+location.pathname+'#'+k
 try{await navigator.clipboard.writeText(url);$('share').textContent='Link copied ✓'}catch{$('fallback').hidden=false;$('fallback').value=url;$('fallback').select()}}
 $('share').textContent='Copy tool link';$('fallback').hidden=true
 }
+
+function reconcile([opening,sales,credits,refunds,fees,other,held,transfer,bank]){
+ const expected=Math.round((opening+sales+credits-refunds-fees-other-held)*100)/100
+ return {expected,gap:Math.round((transfer-expected)*100)/100,bankGap:bank===null?null:Math.round((bank-transfer)*100)/100}
+}
+function replenish([stock,reserved,sold,days,lead,buffer,cycle,incoming,cost]){
+ if(reserved>stock)throw Error('Reserved units cannot exceed physical stock.')
+ if(days<1||cycle<1)throw Error('Sales period and review interval must be at least one day.')
+ const free=stock-reserved, rate=sold/days, trigger=Math.ceil(sold*(lead+buffer)/days)
+ const target=Math.ceil(sold*(lead+buffer+cycle)/days),buy=Math.max(0,target-free-incoming)
+ return {free,rate,trigger,target,buy,cash:buy*cost,cover:sold?free/rate:null,short:free<Math.ceil(sold*lead/days)}
+}
+const plans={
+ settlement:{title:'Settlement Analyser',note:'Use one closed payout period. Enter deductions as positive amounts. Only the opening balance can be negative.',labels:['Opening balance','Sales credits','Other credits','Refunds','Fees incl. shipping','Other deductions','Closing balance held','Transfer initiated','Bank credit (optional)'],sample:[0,10000,200,500,1600,100,300,7700,'']},
+ stock:{title:'Inventory & Stock Planner',note:'Use one SKU. Count only confirmed incoming units due within the supplier lead time.',labels:['Physical units','Reserved units','Units sold','Days measured','Lead time (days)','Safety days','Review interval (days)','Incoming units','Unit cost'],sample:[20,4,60,30,5,3,7,0,120]}
+}
+const drafts={}
+function planner(k){
+ const p=plans[k],stock=k==='stock',a=drafts[k]??=p.sample.slice()
+ $('view').innerHTML='<div class="grid"><section class="card"><div class="heading"><h2>'+p.title+'</h2><button id="reset" class="secondary">Reset</button></div><p class="hint">Example values · '+p.note+'</p><div class="fields">'+p.labels.map((l,i)=>{
+ const units=stock&&i<8
+ return '<label>'+l+'<span class="input">'+(units?'':'₹')+'<input type="number" step="'+(units?1:0.01)+'" min="'+(!stock&&!i?-99999999:stock&&[3,6].includes(i)?1:0)+'" max="99999999" value="'+a[i]+'" '+(!stock&&i===8?'':'required')+'></span></label>'
+ }).join('')+'</div><div class="actions"><button id="export" class="btn">Download CSV</button><button class="secondary" id="clear">Clear all</button></div></section><section class="card" aria-live="polite" id="result"></section></div>'
+ const fields=[...document.querySelectorAll('.fields input')]
+ function refresh(){
+  fields.forEach((f,i)=>a[i]=f.value)
+  $('export').disabled=true
+  try{
+   if(fields.some(f=>!f.validity.valid))throw Error('Complete the required fields. Use 0 where no amount applies.')
+   const nums=a.map(v=>v===''?null:Number(v))
+   let title,value,lines,note
+   if(stock){
+    const x=replenish(nums)
+    title='Suggested reorder'
+    value=x.buy+' units'
+    lines=[['Free physical units',x.free],['Sales per day',x.rate.toFixed(2)],['Stock cover',x.cover===null?'No sales history':x.cover.toFixed(1)+' days'],['Reorder point',x.trigger+' units'],['Target stock',x.target+' units'],['Purchase cost',money(x.cash)]]
+    note=!x.rate?'No observed sales. Check if stockouts hid demand.':(x.short?'Free stock may run out before replenishment. Confirm arrival dates. ':'')+'The estimate covers lead time, safety days and the next review interval. Keep unreceived stock out of your available listing quantity.'
+   }else{
+    const x=reconcile(nums)
+    title=x.expected<0?'Balance shortfall':'Expected payout'
+    value=money(Math.abs(x.expected))
+    lines=[['Initiated transfer',money(nums[7])],['Transfer minus expected',money(x.gap)],['Bank credit',nums[8]===null?'Unverified':money(nums[8])],['Bank minus transfer',x.bankGap===null?'Unverified':money(x.bankGap)]]
+    note=(x.expected<0?'Review the negative balance before expecting a payout. ':x.gap?'Review fees, reserves and adjustments for the transfer difference. ':'Transfer matches the estimate. ')+(x.bankGap===null?'Check your bank statement to confirm receipt.':x.bankGap?'Check the bank reference and payment date.':'Entered bank credit matches the transfer.')+' Payout is cash flow, not profit.'
+   }
+   $('result').innerHTML='<h2>'+title+'</h2><div class="metric"><span class="value">'+value+'</span></div><div class="line"></div>'+lines.map(([s,v])=>row(s,v)).join('')+'<p class="stats note">'+note+'</p>'
+   $('export').disabled=false
+   $('export').onclick=()=>download(k,[['Metric','Value'],...p.labels.map((l,i)=>[l,nums[i]??'']),[title,value],...lines])
+  }catch(e){$('result').textContent=e.message}
+ }
+ fields.forEach(f=>f.oninput=refresh)
+ $('reset').onclick=()=>{drafts[k]=p.sample.slice();planner(k)}
+ $('clear').onclick=()=>{fields.forEach(f=>f.value='');refresh();fields[0].focus()}
+ refresh()
+}
+function inspectCopy(title,bullets,description,terms){
+ const b=bullets.split('\n').map(x=>x.trim()).filter(Boolean)
+ const all=[title,...b,description].join(' ').toLowerCase()
+ const missed=[...new Set(terms.toLowerCase().split(',').map(x=>x.trim()).filter(Boolean))].filter(t=>!all.includes(t))
+ const flags=all.match(/\b(?:waterproof|leakproof|guaranteed|best|cures?|100% safe)\b|#1\b/g)||[]
+ return [
+ ['Title',title.trim()?Array.from(title.trim()).length+' characters. Confirm category limits.':'Add a product title.'],
+ ['Bullet points',b.length+' non-empty lines. '+(!b.length?'Add verified features.':new Set(b.map(x=>x.toLowerCase())).size<b.length?'Remove duplicate bullets.':'No exact duplicates.')],
+ ['Description',description.trim()?description.trim().split(/\s+/).length+' words.':'Add use, fit and care details.'],
+ ['Claims to verify',flags.length?[...new Set(flags)].join(', '):'No matches in the short watchlist.'],
+ ['Missing phrases',!terms.trim()?'Add optional phrases to compare.':missed.length?missed.join(', '):'All phrases found.']]
+}
+const exampleCopy=['10L Insulated Lunch Bag with Front Zip Pocket','One main compartment\nFront pocket for small items','Hand carry bag for packed meals.','insulated lunch bag, office bag']
+let copyDraft=exampleCopy.slice()
+function quality(){
+ $('view').innerHTML='<div class="grid"><section class="card"><div class="heading"><h2>Listing Quality Checker</h2><button id="reset" class="secondary">Example</button></div><p class="hint">Paste public listing text. Results update as you type.</p>'+['Title','Bullet points (one per line)','Description','Optional phrases (comma-separated)'].map((l,i)=>'<label class="note">'+l+'<textarea rows="'+(i===1?4:2)+'" class="copyfield" maxlength="12000"></textarea></label>').join('')+'<div class="actions"><button class="btn" id="export">Download review</button><button class="secondary" id="clear">Clear all</button></div></section><section class="card"><h2>Copy review</h2><div id="findings" aria-live="polite"></div><p class="stats note">These checks use text matching. Verify claims, category rules and measurements yourself. Only add phrases that fit the product.</p></section></div>'
+ const fields=[...document.querySelectorAll('.copyfield')]
+ function refresh(){
+  copyDraft=fields.map(f=>f.value)
+  const rows=inspectCopy(...copyDraft)
+  $('findings').replaceChildren()
+  for(const [name,value] of rows){
+   const h=document.createElement('h3'),p=document.createElement('p')
+   h.textContent=name;p.textContent=value;$('findings').append(h,p)
+  }
+  $('export').onclick=()=>download('listing-review',[['Check','Result'],...rows])
+ }
+ fields.forEach((f,i)=>{f.value=copyDraft[i];f.oninput=refresh})
+ $('clear').onclick=()=>{fields.forEach(f=>f.value='');refresh()}
+ $('reset').onclick=()=>{copyDraft=exampleCopy.slice();quality()};refresh()
+}
+
 function route(){
 let k=location.hash.slice(1);if(!Object.hasOwn(tools,k)&&k!=='guide')k='profit'
 $('tabs').innerHTML=Object.entries(tools).map(([id,name])=>`<a href="#${id}" class="tab ${id===k?'active':''}" ${id===k?'aria-current="page"':''}>${icon(id)}${name}</a>`).join('')
 $('toolsNav').className=k==='guide'?'':'active';$('guideNav').className=k==='guide'?'active':''
-discover(k);if(k==='profit'||k==='returns')calculator(k);else ({ads,research,mcp,guide})[k]()}
+discover(k);if(k==='profit'||k==='returns')calculator(k);else if(k==='settlement'||k==='stock')planner(k);else ({ads,research,mcp,guide,quality})[k]()}
 document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon))
 window.onhashchange=()=>{route();document.getElementById('tabs').scrollIntoView({block:'start'})};route()
-

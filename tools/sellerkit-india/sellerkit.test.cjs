@@ -5,7 +5,7 @@ const path=require('node:path')
 const read=name=>fs.readFileSync(path.join(__dirname,name),'utf8')
 const src=read('app.js')
 new Function(src)
-const {parse,calculate,ratios,sample,defaults}=new Function(src.split("document.querySelectorAll('[data-icon]")[0]+'; return {parse,calculate,ratios,sample,defaults}')()
+const {parse,calculate,ratios,sample,defaults,reconcile,replenish,inspectCopy}=new Function(src.split("document.querySelectorAll('[data-icon]")[0]+'; return {parse,calculate,ratios,sample,defaults,reconcile,replenish,inspectCopy}')()
 test('static assets resolve',()=>{
  for (const f of ['style.css','app.js','parcel.svg']){
   assert.ok(read('index.html').includes('"'+f+'"'))
@@ -41,3 +41,25 @@ test('invalid files and fractional clicks',()=>{
  assert.throws(()=>parse('invalid'))
  assert.throws(()=>parse('Keyword,Clicks,Spend,Purchases\nbag,1.5,20,1'))
 })
+
+test('payout and unverified bank credit',()=>assert.deepEqual(reconcile([0,10000,200,500,1600,100,300,7700,null]),{expected:7700,gap:0,bankGap:null}))
+test('negative opening and bank shortfall',()=>assert.deepEqual(reconcile([-20,150,0,0,10,0,0,125,100]),{expected:120,gap:5,bankGap:-25}))
+test('stock reservation and reorder',()=>{
+ const x=replenish([20,4,60,30,5,3,7,0,120])
+ assert.deepEqual([x.free,x.trigger,x.cover,x.buy,x.cash],[16,16,8,14,1680])
+})
+test('incoming stock stays separate',()=>{
+ const x=replenish([2,1,60,30,5,3,7,30,120])
+ assert.deepEqual([x.free,x.buy,x.short],[1,0,true])
+})
+test('invalid counts and zero sales',()=>{
+ assert.throws(()=>replenish([1,2,3,4,5,1,2,3,4]))
+ assert.equal(replenish([1,0,0,7,5,1,2,3,4]).cover,null)
+})
+test('copy flags and duplicate bullets',()=>{
+ const r=inspectCopy('Waterproof Bag','Front zip\nfront zip','','bag, tote')
+ assert.match(r[1][1],/duplicate/)
+ assert.equal(r[3][1],'waterproof')
+ assert.equal(r[4][1],'tote')
+})
+test('empty copy',()=>assert.match(inspectCopy('','','','')[0][1],/Add/))

@@ -13,6 +13,14 @@ Use the hosted version or download the repository ZIP, extract it and open this 
 
 Inputs stay in the browser tab. Download results before refreshing. Never post real seller reports or credentials in issues. Share the hosted link for online use.
 
+## Three additional checks
+
+- [Settlement Analyser](https://sellerkit-india.honeygoldfish4.chatgpt.site/#settlement) compares a closed period’s expected payout with the initiated transfer and optional bank credit. Use positive deductions and count each charge once.
+- [Stock Planner](https://sellerkit-india.honeygoldfish4.chatgpt.site/#stock) estimates stock cover, reorder point and purchase cost from recent sales. Verify current physical inventory before listing or ordering.
+- [Listing Quality Checker](https://sellerkit-india.honeygoldfish4.chatgpt.site/#quality) flags repeated bullets, missing phrases and selected claims for manual review. It cannot certify compliance.
+
+Each tool uses manual inputs and exports a CSV.
+
 ## Run the offline checks
 
 From the repository root with Node.js 20 or later, run `node --test tools/sellerkit-india/sellerkit.test.cjs`. The tests use synthetic inputs and require no packages or network access.

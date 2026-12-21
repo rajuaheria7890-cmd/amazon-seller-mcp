@@ -6,7 +6,7 @@ A single-owner FastMCP server for Amazon.in sellers. Inspect yesterday’s order
 
 [Open SellerKit India](https://sellerkit-india.honeygoldfish4.chatgpt.site/) · [Source, examples and tests](tools/sellerkit-india/)
 
-Calculate profit after returns, set a target cost per purchase and review advertising CSVs in your browser. Try the sample data without an Amazon login or API credentials.
+Estimate profit and returns, review advertising CSVs, reconcile payouts, plan stock and check listing copy in your browser. Try the sample data without an Amazon login or API credentials.
 
 ## Start here
 
