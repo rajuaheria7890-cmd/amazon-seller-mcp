@@ -8,6 +8,12 @@ A single-owner FastMCP server for Amazon.in sellers. Inspect yesterday’s order
 
 Estimate profit and returns, review advertising CSVs, reconcile payouts, plan stock and check listing copy in your browser. Try the sample data without an Amazon login or API credentials.
 
+[![SellerKit India browser toolkit preview](tools/sellerkit-india/assets/screenshots/01-homepage.png)](https://sellerkit-india.honeygoldfish4.chatgpt.site/)
+
+[Live demo](https://sellerkit-india.honeygoldfish4.chatgpt.site/) · [View screenshots](tools/sellerkit-india/assets/screenshots/) · [Complete demo guide](tools/sellerkit-india/DEMO.md) · [Sample Ads CSV](tools/sellerkit-india/examples/sample-ads.csv)
+
+**Eight tools:** Profit Calculator, Ads Analyser, Return Loss, Settlement Analyser, Stock Planner, Listing Quality Checker, Listing Research, and Seller MCP. Start with the sample workflow; input stays in your browser. If a tool is useful, try it with sample data or suggest a reproducible improvement in [GitHub Issues](https://github.com/rajuaheria7890-cmd/amazon-seller-mcp/issues).
+
 ## Start here
 
 | I want to… | First step |
